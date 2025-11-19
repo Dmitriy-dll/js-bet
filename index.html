@@ -1,0 +1,199 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Golden Fox Casino — Курсовий</title>
+  <link rel="stylesheet" href="styles/style.css" />
+</head>
+<body>
+  <header class="header">
+    <div class="header-left">
+      <div class="logo">🦊 JS Bet</div>
+      <div class="tagline"></div>
+    </div>
+    <div class="header-right">
+      <div class="balance">Баланс: <span id="balance">0</span> ₴</div>
+      <button id="openTopup" class="btn gold">ПОПОВНИТИ</button>
+    </div>
+  </header>
+
+  <div class="wrap">
+    <aside class="sidebar">
+      <nav>
+        <ul>
+          <li data-game="slot" class="active">🎰 Слот</li>
+          <li data-game="coin">🪙 Орел / Решка</li>
+          <li data-game="roulette">🎡 Міні-рулетка</li>
+          <li data-game="dice">🎲 Кубики</li>
+        </ul>
+      </nav>
+      <div class="sidebar-footer">Курсовий проєкт — HTML/CSS/JS</div>
+    </aside>
+
+    <main class="main">
+      <!-- Topup Modal -->
+      <div id="topupModal" class="modal hidden">
+        <div class="modal-card">
+          <h2>Поповнення балансу</h2>
+          <input id="topupAmount" type="number" placeholder="Введіть суму, наприклад 100" min="1" />
+          <div class="modal-actions">
+            <button id="topupConfirm" class="btn gold">Зарахувати</button>
+            <button id="topupClose" class="btn">Скасувати</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Games -->
+      <section id="slot" class="game active">
+        <h2>🎰 Слот-машина</h2>
+        <div class="slot-board">
+          <div class="reel" id="slotReel1"><div class="symbol">🍒</div></div>
+          <div class="reel" id="slotReel2"><div class="symbol">🍋</div></div>
+          <div class="reel" id="slotReel3"><div class="symbol">⭐</div></div>
+        </div>
+        <div class="controls">
+          <label>Ставка:
+            <input id="slotBet" type="number" min="1" placeholder="Введіть суму" />
+          </label>
+
+          <button id="slotSpin" class="btn gold">Крутити</button>
+          <div id="slotMsg" class="msg"></div>
+        </div>
+      </section>
+
+     <section id="coin" class="game hidden">
+  <h2>🪙 Орел / Решка</h2>
+
+  <div class="coin-wrap">
+    <div class="coin" id="coinElem">
+      <div class="face front">Орел</div>
+      <div class="face back">Решка</div>
+    </div>
+  </div>
+
+  <div class="controls">
+    <label>Ставка:
+      <input id="coinBet" type="number" min="1" placeholder="Введіть суму" />
+    </label>
+
+    <label>Вибір:
+      <select id="coinPick">
+        <option value="Орёл">Орел</option>
+        <option value="Решка">Решка</option>
+      </select>
+    </label>
+
+    <button id="coinFlip" class="btn gold">Кинути</button>
+    <div id="coinMsg" class="msg"></div>
+  </div>
+</section>
+
+
+      <section id="roulette" class="game hidden">
+        <h2>🎡 Міні-рулетка</h2>
+
+        <div class="roulette-board" style="position: relative;">
+          <div class="roulette-pointer-fixed">▼</div>
+
+          <div class="wheel" id="rouletteWheel">
+            <div class="sector" style="--i:1;">1</div>
+            <div class="sector" style="--i:2;">2</div>
+            <div class="sector" style="--i:3;">3</div>
+            <div class="sector" style="--i:4;">4</div>
+            <div class="sector" style="--i:5;">5</div>
+            <div class="sector" style="--i:6;">6</div>
+            <div class="sector" style="--i:7;">7</div>
+            <div class="sector" style="--i:8;">8</div>
+            <div class="sector" style="--i:9;">9</div>
+            <div class="sector" style="--i:10;">10</div>
+          </div>
+        </div>
+
+        <div class="controls">
+          <label>Ставка:
+            <input id="rouletteBet" type="number" min="1" placeholder="Введіть суму" />
+          </label>
+
+          <label>Число:
+            <select id="roulettePick">
+              <option value="1">1</option>
+              <option value="2">2</option>
+              <option value="3">3</option>
+              <option value="4">4</option>
+              <option value="5">5</option>
+              <option value="6">6</option>
+              <option value="7">7</option>
+              <option value="8">8</option>
+              <option value="9">9</option>
+              <option value="10">10</option>
+            </select>
+          </label>
+
+          <button id="rouletteSpin" class="btn gold">Крутити рулетку</button>
+          <div id="rouletteMsg" class="msg"></div>
+        </div>
+      </section>
+
+      <!-- <section id="wheel" class="game hidden">
+        <h2>🎯 Колесо фортуни</h2> -->
+<!-- 
+<div class="wheel-wrap">
+    <div class="pointer">▼</div>
+
+    <div id="fortuneWheel" class="wheel-fixed">
+        <div class="wheel-inner"> -->
+            <!-- 10 секторів
+            <div class="sector" style="--i:0"><span>Пусто</span></div>
+            <div class="sector" style="--i:1"><span>Пусто</span></div>
+            <div class="sector" style="--i:2"><span>Пусто</span></div>
+            <div class="sector" style="--i:3"><span>Пусто</span></div>
+            <div class="sector" style="--i:4"><span>+10</span></div>
+            <div class="sector" style="--i:5"><span>x2</span></div>
+            <div class="sector" style="--i:6"><span>Пусто</span></div>
+            <div class="sector" style="--i:7"><span>Пусто</span></div>
+            <div class="sector" style="--i:8"><span>+20</span></div>
+            <div class="sector" style="--i:9"><span>Пусто</span></div>
+        </div>
+        <div class="center">🎁</div>
+    </div>
+</div>
+
+
+
+        <div class="controls">
+          <label>Ставка:
+            <input id="wheelBet" type="number" min="1" placeholder="Введіть суму" />
+          </label>
+
+          <button id="wheelSpinBtn" class="btn gold">Крутити колесо</button>
+          <div id="wheelMsg" class="msg"></div>
+        </div>
+      </section> -->
+
+      <section id="dice" class="game hidden">
+        <h2>🎲Кубики</h2>
+
+        <div class="dice-board">
+          <div class="die" id="die1"></div>
+          <div class="die" id="die2"></div>
+        </div>
+
+        <div class="controls">
+          <label>Ставка:
+            <input id="diceBet" type="number" min="1" placeholder="Введіть суму" />
+          </label>
+
+          <button id="diceRollBtn" class="btn gold">Кинути</button>
+          <div id="diceMsg" class="msg"></div>
+        </div>
+      </section>
+
+    </main>
+  </div>
+
+  <footer class="footer"></footer>
+
+  <script src="js/main.js"></script>
+</body>
+</html>
